@@ -100,10 +100,11 @@ namespace BattleArenaSimulation
             _decisionPicker = decisionPicker;
         }
 
-        public Warrior RestoreHP(string winningPlayer)
+        public Warrior RestoreHP()
         {
-            _name = winningPlayer;
             _health = _maxHealth;
+            _totalHPAdded = 0;
+            _totalHPDeducted = 0;
 
             return this;
         }
@@ -150,16 +151,21 @@ namespace BattleArenaSimulation
 
         public void HealthRecovery(int heal)
         {
-            _health += heal;
-            _totalHPAdded = heal;
+            if (heal <= 0) return;
+
+            int before = _health;
+            _health = Math.Min(_health + heal, _maxHealth);
+            _totalHPAdded = _health - before;
         }
 
         public void DamageTaken(int hit)
         {
-            _health -= hit;
-            _totalHPDeducted =  hit;
+            // Negative damage (e.g. Absorption/Fortify vs. a weak attack) must not heal
+            if (hit <= 0) return;
 
-            if (_health < 0) _health = 0; 
+            int before = _health;
+            _health = Math.Max(_health - hit, 0);
+            _totalHPDeducted = before - _health;
         }
 
         public string GetHPUpdate()

@@ -12,6 +12,8 @@ namespace BattleArenaSimulation
         private Warrior _warriorTwo;
         private Random _decisionPicker;
 
+        public Warrior? Winner { get; private set; }
+
         public Arena(Warrior warriorOne, Warrior warriorTwo, Random decisionPicker)
         { 
             _warriorOne = warriorOne;
@@ -133,6 +135,7 @@ namespace BattleArenaSimulation
                         Announcer.Message($"\t{_warriorOne.GetWarriorName()} - \"{_warriorOne.GetWinningMessage()}\"", 0, updateMessage: true, updateMessageAtPosition: 18, consoleColor: ConsoleColor.Green);
                         
                         Announcer.SetChampion(_warriorOne.GetWarriorName());
+                        Winner = _warriorOne;
 
                         Announcer.Message($"\t{_warriorTwo.GetWarriorName()} eliminated!", 0, updateMessage: true, updateMessageAtPosition: 20, consoleColor: ConsoleColor.Red);
                         Announcer.Message($"\t{_warriorTwo.GetWarriorName()} - \"{_warriorTwo.GetLostInGameMessage()}\"", 0, updateMessage: true, updateMessageAtPosition: 21, consoleColor: ConsoleColor.Red);
@@ -143,6 +146,7 @@ namespace BattleArenaSimulation
                         Announcer.Message($"\t{_warriorTwo.GetWarriorName()} - \"{_warriorTwo.GetWinningMessage()}\"", 0, updateMessage: true, updateMessageAtPosition: 18, consoleColor: ConsoleColor.Green);
 
                         Announcer.SetChampion(_warriorTwo.GetWarriorName());
+                        Winner = _warriorTwo;
 
                         Announcer.Message($"\t{_warriorOne.GetWarriorName()} eliminated!", 0, updateMessage: true, updateMessageAtPosition: 20, consoleColor: ConsoleColor.Red);
                         Announcer.Message($"\t{_warriorOne.GetWarriorName()} - \"{_warriorOne.GetLostInGameMessage()}\"", 0, updateMessage: true, updateMessageAtPosition: 21, consoleColor: ConsoleColor.Red);

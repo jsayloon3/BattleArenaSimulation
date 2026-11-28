@@ -115,7 +115,8 @@ if (players.Count > 1)
         }
         else
         {
-            playerOne = playerOne.RestoreHP(Announcer.GetChampion());
+            // Carry the actual winning warrior forward (keeps its own name, gender and messages)
+            playerOne = arena.Winner!.RestoreHP();
             warriorId = decisionPicker.Next(players.Count);
             playerTwo = new(decisionPicker, players[warriorId].name, players[warriorId].gender, 30, winningMessages: players[warriorId].messages_when_win, lostInGameMessages: players[warriorId].messages_when_defeated);
 

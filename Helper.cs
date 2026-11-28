@@ -10,7 +10,10 @@ namespace BattleArenaSimulation
     {
         public static string ConvertGenderToPossessivePronoun(string gender, int attackType = 0, int defenseType = 0)
         {
-            if (gender.Equals("male") && (attackType == 1 || attackType == 4 || attackType == 7 || attackType == 9 || attackType == 10) || (defenseType == 6 || defenseType == 7 || defenseType == 9 || defenseType == 10)) return "his";
+            bool possessive = attackType == 1 || attackType == 4 || attackType == 7 || attackType == 9 || attackType == 10
+                           || defenseType == 6 || defenseType == 7 || defenseType == 9 || defenseType == 10;
+
+            if (gender.Equals("male") && possessive) return "his";
             else if (gender.Equals("male")) return "him";
             else return "her";
         }
